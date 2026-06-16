@@ -6,19 +6,19 @@ import java.sql.DriverManager;
 import javax.swing.JOptionPane;
 
 public class Conexion {
-    // Datos de tu conexión
-    private static final String URL = "jdbc:mysql://localhost:3307/nhtm_db?serverTimezone=UTC";
-    private static final String USER = "root";
-    private static final String PASS = "Daniliso456."; // <--- ESCRIBE AQUÍ TU CONTRASEÑA
+    // Datos de la conexión
+    private static final String URL_CONEXION = "jdbc:mysql://localhost:3307/nhtm_db?serverTimezone=UTC";
+    private static final String USUARIO_BASE_DATOS = "root";
+    private static final String CONTRASENIA_BASE_DATOS = "Daniliso456."; // <--- ESCRIBE AQUÍ TU CONTRASEÑA
 
     public static Connection conectar() {
-        Connection con = null;
+        Connection conexion = null;
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            con = DriverManager.getConnection(URL, USER, PASS);
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Error de conexión: " + e.getMessage());
+            conexion = DriverManager.getConnection(URL_CONEXION, USUARIO_BASE_DATOS, CONTRASENIA_BASE_DATOS);
+        } catch (Exception errorConexion) {
+            JOptionPane.showMessageDialog(null, "Error de conexión: " + errorConexion.getMessage());
         }
-        return con;
+        return conexion;
     }
 }
